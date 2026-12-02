@@ -25,11 +25,11 @@ async function bootstrap() {
   if (!container) throw new Error('Root element #root was not found in index.html')
 
   createRoot(container).render(
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
+    // <BrowserRouter basename={import.meta.env.BASE_URL}>
   <StrictMode>
       <App />
-    </StrictMode>
-</BrowserRouter>,
+    </StrictMode>,
+// </BrowserRouter>,
     
   )
 }
