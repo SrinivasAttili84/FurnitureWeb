@@ -1,0 +1,6 @@
+.skeleton {
+  display: block;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent-light);
+  opacity: 0.6;
+}

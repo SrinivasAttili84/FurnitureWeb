@@ -1,0 +1,40 @@
+.form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--spacing-3);
+  align-items: end;
+  margin-bottom: var(--spacing-4);
+}
+
+.error {
+  grid-column: 1 / -1;
+  font-size: var(--text-sm);
+  color: var(--color-error);
+}
+
+.applied {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-3) var(--spacing-4);
+  margin-bottom: var(--spacing-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-success-soft);
+  font-size: var(--text-sm);
+}
+
+.applied p {
+  margin: 0;
+}
+
+.remove {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--color-primary);
+  text-decoration: underline;
+  cursor: pointer;
+}

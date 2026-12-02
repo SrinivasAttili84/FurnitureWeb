@@ -1,0 +1,32 @@
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing-6);
+  margin-bottom: var(--spacing-6);
+}
+
+.header[data-align='centre'] {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.action {
+  flex-shrink: 0;
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 480px) {
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: var(--spacing-5);
+  }
+}

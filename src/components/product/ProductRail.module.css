@@ -1,0 +1,67 @@
+.track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 3 * var(--spacing-6)) / 4);
+  gap: var(--spacing-6);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin: 0;
+  padding: 0 0 var(--spacing-1);
+  list-style: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.item {
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+.controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-2);
+}
+
+.control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  transition: border-color var(--transition-fast);
+}
+
+.control:hover {
+  border-color: var(--color-text-primary);
+}
+
+@media (max-width: 992px) {
+  .track {
+    grid-auto-columns: calc((100% - 2 * var(--spacing-6)) / 3);
+  }
+}
+
+@media (max-width: 768px) {
+  .track {
+    grid-auto-columns: calc((100% - var(--spacing-4)) / 2);
+    gap: var(--spacing-4);
+  }
+
+  .controls {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .track {
+    grid-auto-columns: 72%;
+  }
+}

@@ -1,0 +1,161 @@
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.stage {
+  position: relative;
+  border-radius: var(--radius-md);
+  background: var(--color-background-secondary);
+  overflow: hidden;
+}
+
+.stage:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.main {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+/* Arrows are visible on hover and on keyboard focus; always visible on touch screens. */
+.stage:hover .arrow,
+.stage:focus-within .arrow,
+.arrow:focus-visible {
+  opacity: 1;
+}
+
+.prev {
+  left: var(--spacing-4);
+}
+
+.next {
+  right: var(--spacing-4);
+}
+
+.counter {
+  position: absolute;
+  right: var(--spacing-4);
+  bottom: var(--spacing-4);
+  padding: 2px var(--spacing-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font-size: var(--text-xs);
+  color: var(--color-text-primary);
+}
+
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.thumb {
+  width: 100%;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--color-background-secondary);
+  opacity: 0.7;
+  transition: opacity var(--transition-fast), border-color var(--transition-fast);
+}
+
+.thumb:hover {
+  opacity: 1;
+}
+
+.active {
+  opacity: 1;
+  border-color: var(--color-primary);
+}
+
+.thumb img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+@media (hover: none) {
+  .arrow {
+    opacity: 1;
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .thumbs {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .thumbs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .thumbs li {
+    flex: 0 0 22%;
+    scroll-snap-align: start;
+  }
+}
+
+.zoomed {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-background-secondary);
+  background-repeat: no-repeat;
+  background-size: 220%;
+  cursor: zoom-out;
+}
+
+.zoomToggle {
+  position: absolute;
+  top: var(--spacing-3);
+  right: var(--spacing-3);
+  z-index: 1;
+  padding: var(--spacing-1) var(--spacing-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-background);
+  font: inherit;
+  font-size: var(--text-xs);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.zoomToggleOn {
+  background: var(--color-brand);
+  color: var(--color-text-inverse);
+}
+
+.zoomToggle:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
