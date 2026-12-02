@@ -1,3 +1,4 @@
+import { assetUrl } from '@/lib/assetUrl'
 import { Link } from 'react-router'
 import { ROUTES } from '@/constants/routes'
 import { strings } from '@/constants/strings/en'
@@ -16,7 +17,7 @@ export function PromoBanner() {
         </Link>
       </div>
       <img
-        src="/assets/products/linden-dining-table.webp"
+        src={assetUrl('assets/products/linden-dining-table.webp')}
         alt=""
         width={1150}
         height={1146}

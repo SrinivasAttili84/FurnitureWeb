@@ -7,7 +7,6 @@ import { sessionCleared } from './features/auth/authSlice'
 import { restoreSession } from './features/auth/session'
 import { appConfig } from './config/app.config'
 import { configureHttpAuth } from './services/http/axiosClient'
-import { BrowserRouter } from 'react-router'
 
 configureHttpAuth({
   getAccessToken: () => store.getState().auth.accessToken,

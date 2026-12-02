@@ -1,3 +1,4 @@
+import { assetUrl } from '@/lib/assetUrl'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Link, useNavigate } from 'react-router'
@@ -81,7 +82,7 @@ export function RegisterPage() {
           </p>
         </section>
         <img
-          src="/assets/products/orla-sectional-sofa.webp"
+          src={assetUrl('assets/products/orla-sectional-sofa.webp')}
           alt=""
           className={styles.visual}
           width={1144}

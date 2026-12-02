@@ -1,3 +1,4 @@
+import { assetUrl } from '@/lib/assetUrl'
 import { Link } from 'react-router'
 import { COLLECTIONS } from '@/constants/catalog'
 import { ROUTES } from '@/constants/routes'
@@ -11,7 +12,7 @@ export function CollectionCards() {
         <li key={slug}>
           <Link to={ROUTES.collection(slug)} className={styles.card}>
             <span className={styles.media}>
-              <img src={`/images/types/${collection.types[0]}.svg`} alt="" width={640} height={480} loading="lazy" />
+              <img src={assetUrl(`images/types/${collection.types[0]}.svg`)} alt="" width={640} height={480} loading="lazy" />
             </span>
             <span className={styles.body}>
               <span className={styles.title}>{collection.title}</span>

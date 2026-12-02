@@ -1,3 +1,4 @@
+import { assetUrl } from '@/lib/assetUrl'
 import { Link } from 'react-router'
 import { ROUTES } from '@/constants/routes'
 import { strings } from '@/constants/strings/en'
@@ -20,7 +21,7 @@ export function AboutPage() {
       />
 
       <div className={styles.story}>
-        <img src="/images/rooms/living.svg" alt="" width={640} height={480} loading="lazy" className={styles.storyImage} />
+        <img src={assetUrl('images/rooms/living.svg')} alt="" width={640} height={480} loading="lazy" className={styles.storyImage} />
         <div className={styles.storyText}>
           <h2 className={styles.sectionTitle}>{a.storyTitle}</h2>
           <p>{a.storyBody}</p>

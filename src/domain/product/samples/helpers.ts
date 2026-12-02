@@ -1,3 +1,4 @@
+import { assetUrl } from '@/lib/assetUrl'
 import type {
   Dimensions,
   ImageRole,
@@ -23,7 +24,7 @@ export const SAMPLE_DATES = {
 export function imageSet(slug: string, shots: { role: ImageRole; alt: string }[]): ProductImage[] {
   return shots.map((shot, index) => ({
     id: `${slug}-img-${index + 1}`,
-    url: `/images/catalogue/${slug}/${index + 1}-${shot.role}.jpg`,
+    url: assetUrl(`images/catalogue/${slug}/${index + 1}-${shot.role}.jpg`),
     alt: shot.alt,
     role: shot.role,
     sortOrder: index + 1,

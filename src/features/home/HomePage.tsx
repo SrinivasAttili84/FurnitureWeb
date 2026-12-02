@@ -1,3 +1,4 @@
+import { assetUrl } from '@/lib/assetUrl'
 import { Link } from 'react-router'
 import { ROUTES } from '@/constants/routes'
 import { strings } from '@/constants/strings/en'
@@ -56,7 +57,7 @@ export function HomePage() {
             </div>
           </div>
           <img
-            src="/assets/banners/home-hero-living.webp"
+            src={assetUrl('assets/banners/home-hero-living.webp')}
             alt=""
             className={styles.heroImage}
             width={426}

@@ -1,3 +1,4 @@
+import { assetUrl } from '@/lib/assetUrl'
 import type { Order, Product, User } from '@/types/domain'
 import type { ColourFamily } from '@/constants/enums'
 import { colourFamilyFor, compareAtPriceFor, materialFamiliesFor, popularityFor, stockStatusFor } from '@/lib/catalogFacets'
@@ -6,7 +7,7 @@ import type { RoomCategory } from '@/constants/enums'
 import { PRODUCT_IMAGES } from '@/constants/productImages'
 
 /** Illustration set per product (front, side, detail) in public/images/products. Swap for photography when available. */
-const art = (name: string, view: 'front' | 'side' | 'detail' = 'front') => `/images/products/${name}-${view}.svg`
+const art = (name: string, view: 'front' | 'side' | 'detail' = 'front') => assetUrl(`images/products/${name}-${view}.svg`)
 
 interface ProductInput {
   id: string

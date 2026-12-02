@@ -1,3 +1,4 @@
+import { assetUrl } from '@/lib/assetUrl'
 import { ROOM_CATEGORIES, type RoomCategory } from './enums'
 
 /** Product types used for mega-menu links and listing filters. Slugs match `Product.productType`. */
@@ -40,8 +41,8 @@ export const NAVIGATION: Record<RoomCategory, NavCategory> = {
   living: {
     label: 'Living',
     title: 'Living room',
-    featureImage: '/images/rooms/living.svg',
-    menuImage: '/assets/products/orla-sectional-sofa.webp',
+    featureImage: assetUrl('images/rooms/living.svg'),
+    menuImage: assetUrl('assets/products/orla-sectional-sofa.webp'),
     groups: [
       { title: 'Seating', types: ['sofa', 'armchair'] },
       { title: 'Tables', types: ['coffee-table', 'side-table'] },
@@ -50,8 +51,8 @@ export const NAVIGATION: Record<RoomCategory, NavCategory> = {
   bedroom: {
     label: 'Bedroom',
     title: 'Bedroom',
-    featureImage: '/images/rooms/bedroom.svg',
-    menuImage: '/assets/products/drift-bed-frame.webp',
+    featureImage: assetUrl('images/rooms/bedroom.svg'),
+    menuImage: assetUrl('assets/products/drift-bed-frame.webp'),
     groups: [
       { title: 'Sleep', types: ['bed', 'bedside-table'] },
       { title: 'Storage', types: ['wardrobe'] },
@@ -60,8 +61,8 @@ export const NAVIGATION: Record<RoomCategory, NavCategory> = {
   dining: {
     label: 'Dining',
     title: 'Dining room',
-    featureImage: '/images/rooms/dining.svg',
-    menuImage: '/assets/products/linden-dining-table.webp',
+    featureImage: assetUrl('images/rooms/dining.svg'),
+    menuImage: assetUrl('assets/products/linden-dining-table.webp'),
     groups: [
       { title: 'Tables', types: ['dining-table'] },
       { title: 'Seating', types: ['dining-chair'] },
@@ -70,8 +71,8 @@ export const NAVIGATION: Record<RoomCategory, NavCategory> = {
   workspace: {
     label: 'Workspace',
     title: 'Office furniture',
-    featureImage: '/images/rooms/workspace.svg',
-    menuImage: '/assets/categories/workspace.webp',
+    featureImage: assetUrl('images/rooms/workspace.svg'),
+    menuImage: assetUrl('assets/categories/workspace.webp'),
     groups: [
       { title: 'Desks', types: ['desk'] },
       { title: 'Seating', types: ['office-chair'] },
@@ -80,7 +81,7 @@ export const NAVIGATION: Record<RoomCategory, NavCategory> = {
   storage: {
     label: 'Storage',
     title: 'Storage and cabinets',
-    featureImage: '/images/rooms/storage.svg',
+    featureImage: assetUrl('images/rooms/storage.svg'),
     groups: [
       { title: 'Shelving', types: ['bookshelf'] },
       { title: 'Cabinets', types: ['sideboard'] },

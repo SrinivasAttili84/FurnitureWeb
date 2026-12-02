@@ -10,7 +10,10 @@ export const worker = setupWorker(...handlers)
  */
 export async function startMockServiceWorker(): Promise<void> {
   try {
-    await worker.start({ onUnhandledRequest: 'bypass' })
+    await worker.start({
+      onUnhandledRequest: 'bypass',
+      serviceWorker: { url: `${import.meta.env.BASE_URL}mockServiceWorker.js` },
+    })
   } catch (error) {
     logger.warn('MSW did not start. Run "npm run msw:init" once. Requests will hit the network.', {
       error: String(error),
